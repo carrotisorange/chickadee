@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chickadee coming soon</title>
+<meta name="claude:search" content="A one-screen coming soon page for Chickadee, a live online learning app. It shows a chickadee bird on a branch, the name, the line 'There's room for you here.' and a short note that it is launching soon. It has English and French, and text size buttons. Also known as a landing page or holding page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: calm two-column page. Words on the left, a slate panel with the bird on the right; one column on phones. */
+:root{
+  --bg:#FBF9F4; --ink:#1B2430; --muted:#4F4A44; --accent:#9A4F1C;
+  --panel:#2F3B4A; --peach:#FCE9D8; --amber:#F2A93B; --line:#C9C2B6;
+  --font:'Atkinson Hyperlegible','Segoe UI',Verdana,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#171E27;--ink:#F5F1EA;--muted:#CFC9BF;--accent:#F2A93B;--line:#46525F;--peach:#3A3430;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#171E27;--ink:#F5F1EA;--muted:#CFC9BF;--accent:#F2A93B;--line:#46525F;--peach:#3A3430;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{font-size:100%;height:100%}
+html[data-size="large"]{font-size:125%}
+html[data-size="largest"]{font-size:150%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.page{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:760px){.page{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <style>
+    .words{display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;padding:1.5rem clamp(1rem,5vw,4rem) 2.5rem}
+    .tools{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:flex-end;align-items:center}
+    .group{display:flex;gap:.4rem;margin:0;padding:0;border:0}
+    .btn{font:inherit;font-weight:700;min-width:2.75rem;min-height:2.75rem;padding:.25rem .85rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+    .btn:hover{border-color:var(--accent)}
+    .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .intro{max-width:34rem}
+    .badge{display:inline-block;margin:0 0 1.25rem;padding:.35rem 1rem;border-radius:999px;background:var(--peach);color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;border:2px solid var(--accent)}
+    h1{margin:0;font-size:clamp(2.25rem,9vw,5.5rem);line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere}
+    .tagline{margin:1rem 0 0;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:700;color:var(--accent);text-wrap:balance}
+    .note{margin:1.5rem 0 0;font-size:1.2rem;color:var(--muted);max-width:30rem}
+    footer{font-size:1rem;color:var(--muted)}
+  </style>
+  <div class="words">
+    <header class="tools">
+      <div class="group" role="group" aria-label="Language">
+        <button class="btn" type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
+        <button class="btn" type="button" id="lang-fr" lang="fr" aria-pressed="false">Français</button>
+      </div>
+      <div class="group" role="group" aria-label="Text size" id="size-group">
+        <button class="btn" type="button" data-size="standard" aria-pressed="true" aria-label="Standard text size">A</button>
+        <button class="btn" type="button" data-size="large" aria-pressed="false" aria-label="Large text size">A+</button>
+        <button class="btn" type="button" data-size="largest" aria-pressed="false" aria-label="Largest text size">A++</button>
+      </div>
+    </header>
+    <main class="intro" id="main">
+      <p class="badge" data-i18n="soon">Coming soon</p>
+      <h1>Chickadee</h1>
+      <p class="tagline" data-i18n="tagline">There’s room for you here.</p>
+      <p class="note" data-i18n="note">Live online classes for disabled learners in Canada. We’re almost ready.</p>
+    </main>
+    <footer data-i18n="foot">Details will be shared here soon.</footer>
+  </div>
+
+  <style>
+    .scene{position:relative;display:flex;align-items:center;justify-content:center;background:var(--panel);padding:2.5rem 1.5rem;overflow:hidden;min-height:18rem}
+    .scene .dot{position:absolute;border-radius:50%}
+    .scene .d1{width:20rem;height:20rem;background:#3B4A5C;left:-6rem;top:-6rem}
+    .scene .d2{width:12rem;height:12rem;background:#FCE9D8;opacity:.14;right:-3rem;bottom:-3rem}
+    .stage{position:relative;width:min(26rem,100%);display:flex;flex-direction:column;align-items:center;gap:1rem}
+    .bubble{background:#FBF9F4;color:#1B2430;font-weight:700;padding:.6rem 1.1rem;border-radius:1.2rem;font-size:1.05rem;position:relative}
+    .bubble::after{content:"";position:absolute;left:55%;bottom:-.5rem;width:1rem;height:1rem;background:#FBF9F4;transform:rotate(45deg)}
+    .bird{width:100%;height:auto;animation:bob 5s ease-in-out infinite;transform-origin:50% 100%}
+    @keyframes bob{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg) translateY(-2px)}}
+  </style>
+  <div class="scene" aria-hidden="true">
+    <span class="dot d1"></span><span class="dot d2"></span>
+    <div class="stage">
+      <div class="bubble">Chick-a-dee-dee-dee!</div>
+      <svg class="bird" viewBox="0 0 120 100" focusable="false">
+        <path d="M0 91 Q40 85 120 89" fill="none" stroke="#8A6A4F" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="102" cy="85" rx="10" ry="4.5" transform="rotate(-28 102 85)" fill="#8FB996"/>
+        <ellipse cx="14" cy="88" rx="9" ry="4" transform="rotate(20 14 88)" fill="#8FB996"/>
+        <path d="M32 62 L6 80 L36 78 Z" fill="#D6DDE5"/>
+        <ellipse cx="56" cy="58" rx="30" ry="26" fill="#FFFFFF"/>
+        <ellipse cx="46" cy="68" rx="15" ry="9" transform="rotate(-15 46 68)" fill="#F2C9A0"/>
+        <path d="M36 52 Q54 70 76 54" fill="none" stroke="#AEB9C6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="34" r="19" fill="#FFFFFF"/>
+        <path d="M49 34 A19 19 0 0 1 87 34 Z" fill="#14181D"/>
+        <ellipse cx="70" cy="50" rx="8" ry="5" fill="#14181D"/>
+        <path d="M86 36 L99 40 L86 45 Z" fill="#F2A93B"/>
+        <circle cx="76" cy="30" r="3.2" fill="#FFFFFF"/><circle cx="77" cy="30" r="1.6" fill="#14181D"/>
+        <path d="M50 84 v6 M62 84 v6" stroke="#F2A93B" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var T = {
+    en: {
+      title: "Chickadee coming soon",
+      soon: "Coming soon",
+      tagline: "There\u2019s room for you here.",
+      note: "Live online classes for disabled learners in Canada. We\u2019re almost ready.",
+      foot: "Details will be shared here soon."
+    },
+    fr: {
+      title: "Chickadee arrive bient\u00F4t",
+      soon: "Bient\u00F4t disponible",
+      tagline: "Il y a de la place pour vous ici.",
+      note: "Des cours en direct en ligne pour les apprenants en situation de handicap au Canada. Nous sommes presque pr\u00EAts.",
+      foot: "Les d\u00E9tails seront bient\u00F4t publi\u00E9s ici."
+    }
+  };
+  var root = document.documentElement;
+  function setLang(l) {
+    root.lang = l;
+    document.title = T[l].title;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = T[l][el.getAttribute('data-i18n')]; });
+    document.getElementById('lang-en').setAttribute('aria-pressed', String(l === 'en'));
+    document.getElementById('lang-fr').setAttribute('aria-pressed', String(l === 'fr'));
+  }
+  function setSize(s) {
+    if (s === 'standard') root.removeAttribute('data-size'); else root.setAttribute('data-size', s);
+    document.querySelectorAll('#size-group .btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-size') === s)); });
+  }
+  document.getElementById('lang-en').addEventListener('click', function () { setLang('en'); });
+  document.getElementById('lang-fr').addEventListener('click', function () { setLang('fr'); });
+  document.querySelectorAll('#size-group .btn').forEach(function (b) { b.addEventListener('click', function () { setSize(b.getAttribute('data-size')); }); });
+  if ((navigator.language || '').toLowerCase().indexOf('fr') === 0) setLang('fr');
+})();
+</script>
+</body>
+</html>
